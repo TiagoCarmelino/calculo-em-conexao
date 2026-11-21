@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratório interativo de Introdução ao Cálculo: funções, limites, busca binária e distância de parada. Recurso complementar à apostila interdisciplinar de Ciência da Computação e Engenharia Mecânica.">
+  <meta name="theme-color" content="#112c3c">
+  <meta name="color-scheme" content="light">
+  <title>Cálculo em Conexão — Laboratório Interdisciplinar</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTJjM2MiLz48dGV4dCB4PSIzMiIgeT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzlmZTJjZiI+4oiRPC90ZXh0Pjwvc3ZnPgo=">
+  <style>
+:root {
+  --ink: #183342; --navy: #112c3c; --deep: #0b2231; --muted: #5d7480;
+  --sage: #0f8a75; --mint: #95e4cf; --blue: #4d91be; --amber: #dc9655;
+  --line: #dfe9e8; --soft: #f3f8f6; --page: #f9fbfa; --white: #fff;
+  --max: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #60b2cb; outline-offset: 3px; }
+.container { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+.skip-link { z-index: 200; position: fixed; top: -120px; left: 15px; padding: 12px 17px; background: #fff; color: var(--navy); border: 2px solid var(--sage); }
+.skip-link:focus { top: 12px; }
+.site-header { background: #fff; border-bottom: 1px solid #e8eeed; position: relative; z-index: 10; }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -.045em; white-space: nowrap; }
+.brand-icon { width: 41px; height: 41px; border-radius: 11px; background: var(--navy); color: #a7e8d2; display: grid; place-items: center; font: 700 28px/1 Georgia, serif; }
+.brand-light { color: var(--sage); }
+.site-header nav { display: flex; align-items: center; gap: 33px; font-size: 13px; font-weight: 700; color: #476474; }
+.site-header nav a:hover { color: #118f7e; }
+.nav-action { padding: 10px 15px; border-radius: 7px; background: #eaf5f0; color: #0e725f; }
+.nav-action span { padding-left: 6px; }
+.hero { background: var(--navy); color: white; overflow: hidden; position: relative; isolation: isolate; }
+.hero::after { content: ""; position: absolute; width: 670px; height: 670px; right: -270px; bottom: -350px; background: radial-gradient(circle, #248a7c2b, transparent 67%); pointer-events: none; }
+.hero-layout { min-height: 610px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: center; }
+.hero-copy { position: relative; z-index: 2; padding: 77px 0 70px; }
+.eyebrow, .small-overline { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 850; }
+.eyebrow { color: #a4decd; display: flex; align-items: center; gap: 12px; }
+.eyebrow-line { width: 21px; height: 2px; background: #9de3c7; }
+.hero h1 { font-size: clamp(48px, 5.1vw, 72px); font-weight: 800; letter-spacing: -.062em; line-height: 1.09; margin: 25px 0 24px; }
+.hero h1 em { font-style: normal; color: var(--mint); }
+.hero-description { font-size: 17px; line-height: 1.8; max-width: 625px; color: #c1d5de; margin: 0; }
+.hero-actions { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; margin-top: 34px; }
+.button { padding: 14px 20px; min-height: 50px; display: inline-flex; gap: 25px; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; border-radius: 8px; transition: transform .17s ease, background-color .17s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { color: #073c3c; background: #9ce7d1; }
+.button-primary:hover { background: #c0f4e4; }
+.button-outline { border: 1px solid #496a75; background: #ffffff07; color: #fff; }
+.button-outline:hover { background: #ffffff13; }
+.hero-stats { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 30px; margin-top: 61px; }
+.hero-stats > div { display: flex; flex-direction: column; gap: 0; padding-right: 30px; border-right: 1px solid #456170; }
+.hero-stats > div:last-child { border: none; }
+.hero-stats strong { color: #f8ffff; font-size: 27px; letter-spacing: -.045em; line-height: 1.3; }
+.hero-stats span { color: #9fb9c3; font-size: 11px; }
+.hero-visual { height: 515px; width: calc(100% + 35px); position: relative; align-self: center; transform: translateX(5px); }
+.hero-visual > svg { display: block; width: 100%; height: 100%; }
+.graph-label { color: #a9c8cc; font-size: 10px; font-weight: 700; letter-spacing: .19em; white-space: nowrap; }
+.label-top { position: absolute; right: 23px; top: 23px; }
+.label-top span { padding-left: 5px; color: var(--mint); }
+.label-bottom { position: absolute; bottom: 25px; left: 36px; display: flex; gap: 11px; align-items: center; }
+.pulse { border-radius: 50%; background: #a6ead1; width: 7px; height: 7px; box-shadow: 0 0 0 5px #a6ead121; }
+.equation-tag { position: absolute; right: 6px; bottom: 93px; font: 400 italic 24px/1.2 Georgia, serif; color: #d4fbef; background: #1d4355; padding: 14px 16px; border: 1px solid #336175; box-shadow: 0 12px 24px #02151d20; border-radius: 7px; }
+.equation-small { display: inline-block; font: 11px/1 Arial, sans-serif; vertical-align: -.85em; margin-left: -25px; margin-right: 6px; }
+.context-section { background: #fff; border-bottom: 1px solid var(--line); }
+.context-grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 33px; padding-block: 43px 47px; align-items: center; }
+.small-overline { color: #168b77; }
+.context-intro h2 { font-size: 23px; letter-spacing: -.038em; line-height: 1.28; margin: 9px 0 0; max-width: 270px; }
+.field-item { display: flex; gap: 14px; align-items: flex-start; padding-left: 24px; border-left: 1px solid var(--line); }
+.field-icon { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #eaf5f0; color: #0c7968; display: grid; place-items: center; font-size: 25px; }
+.field-item h3 { margin: 0 0 7px; font-size: 16px; letter-spacing: -.022em; }
+.field-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.section-space { padding-top: 87px; padding-bottom: 91px; }
+.section-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 35px; }
+.section-heading h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 11px 0 8px; letter-spacing: -.055em; line-height: 1.2; }
+.section-heading p { color: var(--muted); max-width: 660px; margin: 0; font-size: 15px; }
+.section-side-note { border-left: 3px solid #5ac0a3; padding-left: 13px; color: #287765; font-size: 10px; font-weight: 850; letter-spacing: .12em; line-height: 1.8; min-width: 204px; margin-bottom: 7px; }
+.section-side-note span { color: #6d8285; font-weight: 500; letter-spacing: 0; font-size: 12px; }
+.demo-stack { display: grid; gap: 27px; }
+.demo { background: #fff; border: 1px solid #dce8e5; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 37px #213e3c08; }
+.demo-heading { display: flex; gap: 22px; align-items: center; padding: 23px 28px; border-bottom: 1px solid var(--line); }
+.topic-index { align-self: flex-start; flex: none; border-right: 1px solid #dce9e5; padding-right: 21px; font-size: 24px; color: #158c79; font-weight: 800; letter-spacing: -.065em; line-height: 1.3; }
+.topic-index span { display: block; font-size: 9px; letter-spacing: .06em; color: #8a9c9b; font-weight: 800; white-space: nowrap; }
+.demo-heading h3 { font-size: 21px; letter-spacing: -.037em; margin: 0 0 3px; }
+.demo-heading p { color: var(--muted); margin: 0; font-size: 13px; }
+.chapter-pill { margin-left: auto; flex: none; align-self: start; padding: 6px 12px; border-radius: 999px; background: #ecf6f1; color: #238172; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.demo-body { padding: 26px 26px 23px; display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(288px, 1fr); align-items: stretch; gap: 31px; }
+.chart-column { min-width: 0; }
+.chart-panel { background: linear-gradient(160deg,#fbfdfd,#f1f8f7); border: 1px solid #e5efed; border-radius: 10px; overflow: hidden; min-height: 300px; display: flex; align-items: center; }
+.chart-panel canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 720 / 412; }
+.chart-caption { font-size: 11px; color: #758b8c; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 6px 0; }
+.legend-swatch { width: 13px; height: 4px; border-radius: 2px; display: inline-block; }
+.legend-swatch.mint { background: #138c7a; }.legend-swatch.blue { background: #4889bb; }.legend-swatch.amber { background: #d68e51; }
+.legend-divider { width: 9px; }.ring-key { width: 11px; height: 11px; display: inline-block; border: 2px solid #198b77; border-radius: 50%; background: #fff; }
+.control-panel { min-width: 0; }
+.formula-box { background: #f2f8f5; border-left: 3px solid #3da994; border-radius: 0 6px 6px 0; color: #214f51; font: italic 20px/1.35 Georgia, serif; padding: 14px 16px; min-height: 57px; display: flex; align-items: center; margin-bottom: 22px; }
+.formula-box.small-formula { font-size: 16px; }
+.control-item { margin-top: 16px; }
+.control-item label { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 730; align-items: center; margin-bottom: 7px; }
+.control-item label output { color: #12836f; font-weight: 850; white-space: nowrap; }
+.control-item label em { font-family: Georgia, serif; }
+input[type="range"] { display: block; width: 100%; accent-color: #12967f; cursor: pointer; height: 22px; margin: 0; }
+select { display: block; width: 100%; background: white; border: 1px solid #d5e4e2; border-radius: 6px; padding: 10px 11px; color: var(--ink); }
+.feedback { background: #f5f9f7; border: 1px solid #e3eeea; border-radius: 7px; color: #3f6566; font-size: 13px; line-height: 1.6; padding: 12px 13px; margin-top: 22px; }
+.feedback strong { color: #0b6b5e; }
+.text-button { background: transparent; border: none; font-size: 12px; color: #0f806e; font-weight: 850; padding: 11px 0; }
+.text-button:hover { text-decoration: underline; }
+.readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 21px; }
+.readouts>div { background: #eff8f4; padding: 11px 14px; border-radius: 8px; }
+.readouts small { display: block; color: #6a8380; font-size: 11px; }
+.readouts strong { display: block; margin-top: 3px; color: #167465; font-size: 22px; font-weight: 800; letter-spacing: -.04em; line-height: 1.3; }
+.micro-note { color: #75878c; font-size: 12px; line-height: 1.6; margin: 12px 0 0; }
+.button-row { display: flex; align-items: center; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+.small-button { padding: 11px 16px; color: #fff; font-size: 13px; font-weight: 800; background: #167f6e; border: 0; border-radius: 7px; }
+.small-button:hover:not(:disabled) { background: #0c685a; }
+.small-button:disabled { background: #a0b3b0; cursor: not-allowed; }
+.demo-note { border-top: 1px solid #edf1ee; padding: 14px 29px 17px; background: #fbfcfb; color: #698082; font-size: 12px; line-height: 1.65; }
+.demo-note strong { color: #35596a; }
+.syllabus-section { background: #eaf4f1; }
+.syllabus-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 18px; align-items: start; }
+.syllabus-group { height: 100%; background: #fff; border: 1px solid #d7e9e3; border-radius: 12px; padding: 23px 22px; }
+.syllabus-label { font-size: 14px; font-weight: 850; letter-spacing: -.015em; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 15px; display: flex; gap: 12px; align-items: center; }
+.syllabus-label span { display: grid; place-items: center; border-radius: 6px; font-size: 12px; color: #107b68; background: #e5f5ef; width: 27px; height: 27px; }
+.syllabus-group ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.syllabus-group li { display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: #4d6970; line-height: 1.35; }
+.syllabus-group li span { font-size: 11px; color: #1e9b84; font-weight: 900; min-width: 19px; }
+.syllabus-note { color: #567872; font-size: 12px; margin: 20px 0 0; }
+.download-section { background: var(--navy); border-radius: 18px; color: white; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 50px; padding: 64px min(7vw,95px); margin-top: 81px; margin-bottom: 83px; overflow: hidden; }
+.download-section .small-overline { color: #98dbbe; }
+.download-copy h2 { font-size: clamp(34px, 4.1vw, 53px); line-height: 1.15; letter-spacing: -.055em; margin: 15px 0 18px; }
+.download-copy p { max-width: 530px; font-size: 15px; line-height: 1.8; color: #bdd1d8; margin: 0 0 28px; }
+.download-foot { display: block; color: #b2c8c9; font-size: 11px; margin-top: 18px; }
+.book-cover { height: 325px; width: 238px; margin: auto; transform: rotate(6deg); background: linear-gradient(145deg,#244d61,#102c42); border: 1px solid #6aa6a4; border-left: 11px solid #0a1b2c; box-shadow: 20px 20px 0 #ffffff10, 30px 30px 38px #04192791; border-radius: 4px 12px 12px 4px; display: flex; flex-direction: column; justify-content: space-between; padding: 25px; }
+.cover-kicker { font-size: 10px; letter-spacing: .19em; color: #acebd5; font-weight: 800; }
+.cover-title { font-size: 27px; letter-spacing: -.035em; font-weight: 900; line-height: 1.18; }
+.cover-curve svg { width: 170px; display: block; }
+.cover-bottom { font-size: 9px; letter-spacing: .1em; color: #aed8d6; line-height: 1.7; font-weight: 850; }
+.site-footer { border-top: 1px solid #dce8e5; background: #fff; padding: 34px 0; }
+.footer-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+.footer-brand { color: var(--navy); font-size: 18px; letter-spacing: -.04em; font-weight: 850; }
+.footer-brand span { color: #138573; }
+.site-footer p { font-size: 12px; color: #6b8188; line-height: 1.7; margin: 7px 0; }
+.footer-right { text-align: right; max-width: 365px; }
+.footer-right strong { color: #345565; }
+@media (max-width: 1040px) { .hero-layout { grid-template-columns: 1fr .75fr; }.hero-visual { width: 120%; transform: translateX(-10px); } .hero h1 { font-size: 56px; } .context-grid { grid-template-columns: 1fr 1fr; } .context-intro { grid-column: 1 / -1; } .context-intro h2 { max-width: none; } .field-item:first-of-type { padding-left: 0; border: 0; } .demo-body { grid-template-columns: 1fr; gap: 22px; } .chart-panel { min-height: 0; } .control-panel { padding: 2px 8px 0; } .syllabus-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .container { width: min(100% - 36px,var(--max)); } .nav-wrap { gap: 14px; flex-wrap: wrap; padding-block: 14px; } .brand { font-size: 16px; }.brand-icon { width: 37px; height: 37px; font-size: 24px; } .site-header nav { gap: 17px; font-size: 12px; } .hero-layout { grid-template-columns: 1fr; } .hero-copy { padding: 60px 0 36px; } .hero h1 { font-size: clamp(40px,9vw,56px); } .hero-description { font-size: 15px; } .hero-stats { margin-top: 42px; gap: 18px; } .hero-stats > div { padding-right: 17px; }.hero-stats strong { font-size: 23px; } .hero-visual { opacity: .9; height: 220px; width: 100%; transform: none; margin-top: -28px; overflow: hidden; } .hero-visual > svg { height: 330px; transform: translateY(-69px); } .graph-label, .equation-tag { display: none; } .context-grid { grid-template-columns: 1fr; gap: 23px; padding-block: 36px; } .context-intro { grid-column: auto; } .field-item { padding-left: 0; border: none; } .section-space { padding-top: 63px; padding-bottom: 70px; } .section-heading { display: block; }.section-side-note { margin-top: 20px; } .demo-heading { padding: 19px 18px; gap: 14px; flex-wrap: wrap; } .topic-index { padding-right: 13px; font-size: 22px; }.demo-heading h3 { font-size: 18px; }.chapter-pill { margin-left: 58px; } .demo-body { padding: 14px 12px 17px; } .chart-caption { font-size: 10px; } .control-panel { padding: 0 8px; } .demo-note { padding: 15px 20px; } .syllabus-grid { grid-template-columns: 1fr; } .syllabus-group { height: auto; } .download-section { grid-template-columns: 1fr; gap: 45px; border-radius: 13px; padding: 40px 26px; margin-top: 0; margin-bottom: 50px; } .book-cover { width: 192px; height: 255px; padding: 20px; }.cover-title { font-size: 22px; }.cover-curve svg { width: 130px; } .footer-grid { display: block; } .footer-right { text-align: left; margin-top: 20px; } }
+@media (max-width: 430px) { .nav-wrap { justify-content: center; } .site-header nav { width: 100%; justify-content: space-around; gap: 8px; } .nav-action { padding: 7px 9px; } .hero h1 { font-size: 41px; }.hero-stats > div { padding-right: 13px; } .hero-stats span { font-size: 10px; } .hero-visual { height: 180px; } .demo-heading { display: grid; grid-template-columns: auto 1fr; }.chapter-pill { margin-left: 0; grid-column: 2; justify-self: start; } .chart-panel canvas { aspect-ratio: 720 / 430; } .formula-box { font-size: 18px; } .formula-box.small-formula { font-size: 14px; }.readouts strong { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
+
+</style>
+  
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="nav-wrap container">
+      <a class="brand" href="#inicio" aria-label="Cálculo em Conexão, início"><span class="brand-icon" aria-hidden="true">∑</span><span>Cálculo <span class="brand-light">em Conexão</span></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#roteiro">Conteúdos</a>
+        <a href="#apostila" class="nav-action">Sobre a apostila <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section id="inicio" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PROJETO ACADÊMICO · RECURSO COMPLEMENTAR</div>
+          <h1>Entenda o cálculo.<br><em>Veja acontecer.</em></h1>
+          <p class="hero-description">A matemática ganha forma quando você experimenta. Ajuste parâmetros, observe gráficos e descubra como funções e limites se conectam à Computação e à Engenharia Mecânica.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#laboratorio">Explorar laboratório <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#roteiro">Ver capítulos <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats" aria-label="Sobre a apostila">
+            <div><strong>20</strong><span>capítulos</span></div>
+            <div><strong>170</strong><span>exercícios resolvidos</span></div>
+            <div><strong>02</strong><span>áreas conectadas</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="graph-label label-top">MATEMÁTICA APLICADA <span>↗</span></div>
+          <svg viewBox="0 0 570 490" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <defs>
+              <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#62e0cb"/><stop offset="1" stop-color="#b6e9a8"/></linearGradient>
+              <linearGradient id="curveArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55d9c2" stop-opacity=".25"/><stop offset="1" stop-color="#55d9c2" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g stroke="#8bc3c3" stroke-opacity=".13" stroke-width="1">
+              <path d="M65 60V430M125 60V430M185 60V430M245 60V430M305 60V430M365 60V430M425 60V430M485 60V430"/>
+              <path d="M45 110H530M45 170H530M45 230H530M45 290H530M45 350H530M45 410H530"/>
+            </g>
+            <path d="M45 360H535M90 442V45" stroke="#a3d1cf" stroke-opacity=".42" stroke-width="2"/>
+            <path d="M68 384C139 371 160 331 211 298S282 162 329 177S403 358 513 75L513 421L68 421Z" fill="url(#curveArea)"/>
+            <path d="M68 384C139 371 160 331 211 298S282 162 329 177S403 358 513 75" fill="none" stroke="url(#curve)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M329 177V359H90" fill="none" stroke="#c0f7e6" stroke-dasharray="7 9" stroke-opacity=".45" stroke-width="2"/>
+            <circle cx="329" cy="177" r="11" fill="#102b3c" stroke="#91ecd2" stroke-width="4"/>
+            <circle cx="329" cy="177" r="23" fill="none" stroke="#91ecd2" stroke-opacity=".18" stroke-width="2"/>
+            <g fill="#7fa8b5" font-family="system-ui" font-size="15"><text x="502" y="384">x</text><text x="65" y="59">y</text><text x="65" y="382">0</text></g>
+          </svg>
+          <div class="equation-tag">lim <span class="equation-small">x→a</span> f(x) = L</div>
+          <div class="graph-label label-bottom"><span class="pulse"></span> VISUALIZE · EXPERIMENTE · APRENDA</div>
+        </div>
+      </div>
+    </section>
+    <section class="context-section">
+      <div class="container context-grid">
+        <div class="context-intro"><span class="small-overline">UMA MATEMÁTICA, DUAS PERSPECTIVAS</span><h2>Conceitos que atravessam áreas.</h2></div>
+        <div class="field-item"><span class="field-icon" aria-hidden="true">⌘</span><div><h3>Ciência da Computação</h3><p>Algoritmos, representações numéricas, funções e análise de comportamento.</p></div></div>
+        <div class="field-item"><span class="field-icon" aria-hidden="true">⚙</span><div><h3>Engenharia Mecânica</h3><p>Movimento, torque, forças, aproximações e modelos de sistemas físicos.</p></div></div>
+      </div>
+    </section>
+    <section id="laboratorio" class="laboratory section-space container">
+      <div class="section-heading"><div><span class="small-overline">01 / LABORATÓRIO INTERATIVO</span><h2>Aprenda mexendo nos valores.</h2><p>Quatro experimentos que complementam os conteúdos da apostila. Todos os parâmetros podem ser alterados.</p></div><div class="section-side-note">MODELOS DIDÁTICOS<br><span>Não substituem análises profissionais.</span></div></div>
+      <div class="demo-stack">
+        <article class="demo" id="funcao-quadratica"><div class="demo-heading"><div class="topic-index">01 <span>/ FUNÇÕES</span></div><div><h3>Explore uma parábola</h3><p>Altere os coeficientes e observe a forma e a posição do gráfico.</p></div><div class="chapter-pill">CAP. 06</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="quadratic-plot" role="img" aria-label="Gráfico da função quadrática ajustado pelos controles" width="720" height="412">Gráfico de função quadrática com coeficientes ajustáveis.</canvas></div><div class="chart-caption"><span class="legend-swatch mint"></span> Função f(x) <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Vértice, quando visível</div></div><div class="control-panel"><div class="formula-box" id="quadratic-equation">f(x) = 1,0x² + 0,0x + 0,0</div><div class="control-item"><label for="qa">Coeficiente <em>a</em><output id="qa-value" for="qa">1,0</output></label><input id="qa" type="range" min="-3" max="3" step="0.5" value="1"></div><div class="control-item"><label for="qb">Coeficiente <em>b</em><output id="qb-value" for="qb">0,0</output></label><input id="qb" type="range" min="-5" max="5" step="0.5" value="0"></div><div class="control-item"><label for="qc">Coeficiente <em>c</em><output id="qc-value" for="qc">0,0</output></label><input id="qc" type="range" min="-8" max="8" step="0.5" value="0"></div><div class="feedback" id="quad-note" aria-live="polite">Concavidade para cima.</div><button id="quad-reset" class="text-button" type="button">↺ Restaurar coeficientes</button></div></div><div class="demo-note"><strong>Conceito:</strong> se a ≠ 0, o gráfico é uma parábola. Quando a = 0, a expressão passa a representar uma função afim ou constante.</div></article>
+        <article class="demo" id="aproximacao-limites"><div class="demo-heading"><div class="topic-index">02 <span>/ LIMITES</span></div><div><h3>Um limite, dois lados</h3><p>A função pode ter um “buraco” e ainda assim apresentar limite.</p></div><div class="chapter-pill">CAP. 12 E 15</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="limit-plot" role="img" aria-label="Gráfico de limite removível, com aproximações pelos dois lados" width="720" height="412">Gráfico do limite de (x² − 1)/(x − 1).</canvas></div><div class="chart-caption"><span class="legend-swatch blue"></span> Esquerda <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Direita <span class="legend-divider"></span> <span class="ring-key"></span> Ponto ausente</div></div><div class="control-panel"><div class="formula-box small-formula">f(x) = (x² − 1)/(x − 1), x ≠ 1</div><div class="control-item"><label for="delta">Distância até x = 1 <output id="delta-value" for="delta">0,5</output></label><input id="delta" type="range" min="0" max="4" step="1" value="0" aria-describedby="limit-note"></div><div class="readouts"><div><small>Pela esquerda</small><strong id="limit-left">1,50</strong></div><div><small>Pela direita</small><strong id="limit-right">2,50</strong></div></div><div class="feedback" id="limit-note">Os dois lados se aproximam de <strong>2</strong>, embora f(1) não esteja definida.</div><p class="micro-note">A simplificação para x + 1 é válida apenas para x ≠ 1.</p></div></div></article>
+        <article class="demo" id="busca-binaria"><div class="demo-heading"><div class="topic-index">03 <span>/ COMPUTAÇÃO</span></div><div><h3>Busca binária, passo a passo</h3><p>Descubra por que uma busca ordenada elimina metade das opções a cada comparação.</p></div><div class="chapter-pill">CAP. 08</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel search-panel"><canvas id="search-plot" role="img" aria-label="Faixa de números mostrando as etapas da busca binária" width="720" height="412">Visualização do intervalo restante numa busca binária.</canvas></div><div class="chart-caption"><span class="legend-swatch mint"></span> Intervalo possível <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Posição testada</div></div><div class="control-panel"><div class="formula-box small-formula">Comparações ≲ ⌈log₂(n + 1)⌉</div><div class="control-item"><label for="search-size">Tamanho da lista ordenada</label><select id="search-size"><option value="16">16 elementos</option><option value="32" selected>32 elementos</option><option value="64">64 elementos</option><option value="128">128 elementos</option></select></div><div class="control-item"><label for="search-target">Procurar o valor <output id="search-target-value" for="search-target">19</output></label><input id="search-target" type="range" min="1" max="32" step="1" value="19"></div><div class="readouts"><div><small>Comparações</small><strong id="search-count">0</strong></div><div><small>Intervalo restante</small><strong id="search-range">1–32</strong></div></div><div class="feedback" id="search-message" aria-live="polite">Comece a busca para ver as comparações.</div><div class="button-row"><button class="small-button" id="search-step" type="button">Próximo passo <span aria-hidden="true">→</span></button><button class="text-button" id="search-reset" type="button">↺ Reiniciar</button></div></div></div><div class="demo-note"><strong>Hipótese:</strong> a lista está em ordem crescente, sem elementos repetidos, e o alvo está presente. A cada passo comparamos o alvo com o valor central.</div></article>
+        <article class="demo" id="distancia-parada"><div class="demo-heading"><div class="topic-index">04 <span>/ MECÂNICA</span></div><div><h3>Quanto espaço para parar?</h3><p>Simule como velocidade, reação e desaceleração afetam a distância total.</p></div><div class="chapter-pill">CAP. 06 E 10</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="brake-plot" role="img" aria-label="Gráfico da distância de parada em função da velocidade" width="720" height="412">Gráfico da distância de parada, em metros, conforme a velocidade.</canvas></div><div class="chart-caption"><span class="legend-swatch mint"></span> Distância total de parada <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Cenário selecionado</div></div><div class="control-panel"><div class="formula-box small-formula">d = v · t + v²/(2a)</div><div class="control-item"><label for="speed">Velocidade <output id="speed-value" for="speed">60 km/h</output></label><input id="speed" type="range" min="20" max="130" step="5" value="60"></div><div class="control-item"><label for="reaction">Tempo de reação <output id="reaction-value" for="reaction">1,0 s</output></label><input id="reaction" type="range" min="0.5" max="2" step="0.1" value="1"></div><div class="control-item"><label for="decel">Desaceleração <output id="decel-value" for="decel">6,0 m/s²</output></label><input id="decel" type="range" min="3" max="9" step="0.5" value="6"></div><div class="readouts"><div><small>Reação</small><strong id="reaction-distance">16,7 m</strong></div><div><small>Frenagem</small><strong id="braking-distance">23,1 m</strong></div></div><div class="feedback">Distância total estimada: <strong id="total-distance">39,8 m</strong>.</div></div></div><div class="demo-note"><strong>Modelo idealizado:</strong> velocidade inicial constante durante a reação e desaceleração uniforme em via plana. Não considera variações de aderência, inclinação, pneus, clima ou sistemas de assistência. Não utilizar para decisões reais de segurança.</div></article>
+      </div>
+    </section>
+    <section id="roteiro" class="syllabus-section section-space"><div class="container"><div class="section-heading"><div><span class="small-overline">02 / ROTEIRO DE ESTUDOS</span><h2>Da teoria dos conjuntos aos limites.</h2><p>Uma visão geral dos 20 capítulos que compõem a apostila.</p></div></div><div class="syllabus-grid"><div class="syllabus-group"><div class="syllabus-label"><span>01</span> Fundamentos e conjuntos</div><ol><li><span>01</span> Introdução</li><li><span>02</span> Teoria dos Conjuntos</li><li><span>03</span> Conjuntos Numéricos e Intervalos Reais</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>02</span> Funções e polinômios</div><ol><li><span>04</span> Fundamentos das Funções</li><li><span>05</span> Equações Lineares e Função Afim</li><li><span>06</span> Equações e Função Quadráticas</li><li><span>07</span> Função Exponencial</li><li><span>08</span> Função Logarítmica</li><li><span>09</span> Polinômios e Funções Polinomiais</li><li><span>10</span> Aplicações do Cálculo de Funções</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>03</span> Trigonometria e limites</div><ol><li><span>11</span> Funções Trigonométricas</li><li><span>12</span> Noção Intuitiva e Limites Laterais</li><li><span>13</span> Propriedades Operatórias dos Limites</li><li><span>14</span> Continuidade</li><li><span>15</span> Limites Indeterminados</li><li><span>16</span> Limites Infinitos em Ponto Finito</li><li><span>17</span> Limites no Infinito</li><li><span>18</span> Limites Notáveis</li><li><span>19</span> Aplicações do Cálculo de Limites</li><li><span>20</span> Considerações Finais</li></ol></div></div><p class="syllabus-note">O capítulo de limites notáveis inclui material de aprofundamento complementar, identificado na própria apostila.</p></div></section>
+    <section id="apostila" class="download-section container"><div class="download-copy"><span class="small-overline">03 / SOBRE O TRABALHO</span><h2>Continue aprendendo<br>na apostila.</h2><p>Teoria, história, curiosidades, exemplos do cotidiano, exercícios explicados e aplicações nas duas áreas. A apostila é um documento acadêmico separado e não está disponível para download neste site.</p><a class="button button-primary" href="#laboratorio">Explorar os experimentos <span aria-hidden="true">↗</span></a><span class="download-foot">195 páginas · Edição interdisciplinar · Bibliografia revisada</span></div><div class="book-cover" aria-hidden="true"><span class="cover-kicker">APOSTILA ACADÊMICA</span><span class="cover-title">INTRODUÇÃO<br>AO CÁLCULO</span><div class="cover-curve"><svg viewBox="0 0 170 90"><path d="M5 80 Q70 78 86 22 T166 11" fill="none" stroke="#97ebcd" stroke-width="3"/><path d="M0 74H170 M15 5V87" fill="none" stroke="#8ae0cd" stroke-opacity=".22"/></svg></div><span class="cover-bottom">CIÊNCIA DA COMPUTAÇÃO<br>+ ENGENHARIA MECÂNICA</span></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><div class="footer-brand">Cálculo <span>em Conexão</span></div><p>Recurso digital complementar à apostila de Introdução ao Cálculo · 2026.</p></div><div class="footer-right"><p><strong>Tiago Gabriel Carmelino</strong><br>Ciência da Computação · Trabalho acadêmico</p><p>Projeto de estudante, sem caráter oficial ou vínculo institucional de publicação com a UNISAGRADO.</p></div></div></footer>
+<script>
+'use strict';
+
+// Laboratório acadêmico: cálculos executados localmente no navegador.
+const $ = id => document.getElementById(id);
+const numberPT = (value, digits = 1) => Number(value).toLocaleString('pt-BR', {
+  minimumFractionDigits: digits, maximumFractionDigits: digits
+});
+
+function niceStep(range, targetTicks = 7) {
+  const ideal = range / targetTicks;
+  const power = 10 ** Math.floor(Math.log10(ideal));
+  const normalized = ideal / power;
+  const mantissa = normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
+  return mantissa * power;
+}
+function axisLabel(value) {
+  return Number.isInteger(value) ? String(value) : numberPT(value, 1);
+}
+function setupPlot(canvas, xMin, xMax, yMin, yMax) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const {width: W, height: H} = canvas;
+  ctx.clearRect(0, 0, W, H);
+  const m = {left: 63, right: 24, top: 27, bottom: 48};
+  const px = x => m.left + (x - xMin) * (W - m.left - m.right) / (xMax - xMin);
+  const py = y => H - m.bottom - (y - yMin) * (H - m.top - m.bottom) / (yMax - yMin);
+  const left = m.left, right = W - m.right, top = m.top, bottom = H - m.bottom;
+  ctx.font = '14px system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#e1ebe9';
+  ctx.fillStyle = '#789099';
+  const xStep = niceStep(xMax - xMin, 7), yStep = niceStep(yMax - yMin, 6);
+  for (let j = Math.ceil(xMin / xStep); j * xStep <= xMax + 1e-9; j++) {
+    const k = j * xStep, x = px(k);
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+    const label = axisLabel(Number(k.toFixed(8)));
+    ctx.textAlign = 'center'; ctx.fillText(label, x, H - 23);
+  }
+  for (let j = Math.ceil(yMin / yStep); j * yStep <= yMax + 1e-9; j++) {
+    const k = j * yStep, y = py(k);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(axisLabel(Number(k.toFixed(8))), left - 12, y);
+  }
+  ctx.strokeStyle = '#a9bfbc'; ctx.lineWidth = 1.5;
+  if (xMin <= 0 && xMax >= 0) { ctx.beginPath(); ctx.moveTo(px(0), top); ctx.lineTo(px(0), bottom); ctx.stroke(); }
+  if (yMin <= 0 && yMax >= 0) { ctx.beginPath(); ctx.moveTo(left, py(0)); ctx.lineTo(right, py(0)); ctx.stroke(); }
+  ctx.textAlign = 'right'; ctx.fillStyle = '#8da5a6';
+  ctx.font = 'italic 13px Georgia, serif';
+  ctx.fillText('x', right, H - 9); ctx.textAlign = 'left'; ctx.fillText('y', 17, top + 8);
+  return {ctx, px, py, W, H, m, left, right, top, bottom};
+}
+function plotLine(plot, f, start, end, color = '#0e8f7a', width = 4) {
+  if (!plot) return;
+  const {ctx, px, py, left, right, top, bottom} = plot;
+  ctx.save(); ctx.beginPath(); ctx.rect(left, top, right - left, bottom - top); ctx.clip();
+  ctx.beginPath(); let drawing = false;
+  for (let j = 0; j <= 850; j++) {
+    const x = start + (end - start) * j / 850;
+    const y = f(x);
+    if (!Number.isFinite(y)) { drawing = false; continue; }
+    if (!drawing) { ctx.moveTo(px(x), py(y)); drawing = true; }
+    else ctx.lineTo(px(x), py(y));
+  }
+  ctx.lineWidth = width; ctx.strokeStyle = color; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.restore();
+}
+function plotDot(plot, x, y, color = '#dc9655', radius = 7) {
+  if (!plot) return;
+  const {ctx, px, py} = plot;
+  ctx.save(); ctx.beginPath(); ctx.arc(px(x), py(y), radius, 0, Math.PI * 2);
+  ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+}
+function quadratic() {
+  const a = Number($('qa').value), b = Number($('qb').value), c = Number($('qc').value);
+  for (const id of ['qa', 'qb', 'qc']) $(id + '-value').textContent = numberPT($(id).value);
+  const f = x => a * x * x + b * x + c;
+  const plot = setupPlot($('quadratic-plot'), -6, 6, -16, 20);
+  plotLine(plot, f, -6, 6);
+  $('quadratic-equation').textContent = `f(x) = ${numberPT(a)}x² ${b < 0 ? '−' : '+'} ${numberPT(Math.abs(b))}x ${c < 0 ? '−' : '+'} ${numberPT(Math.abs(c))}`;
+  if (a === 0) {
+    $('quad-note').textContent = b === 0
+      ? 'Com a = 0 e b = 0, a função é constante.'
+      : 'Com a = 0, a função passa a ser afim: não há vértice nem parábola.';
+  } else {
+    const xv = -b / (2 * a), yv = f(xv), delta = b * b - 4 * a * c;
+    if (xv >= -6 && xv <= 6 && yv >= -16 && yv <= 20) plotDot(plot, xv, yv);
+    const concavity = a > 0 ? 'para cima' : 'para baixo';
+    const roots = delta < 0 ? 'não há raízes reais' : delta === 0 ? 'há uma raiz real dupla' : 'há duas raízes reais';
+    $('quad-note').textContent = `Concavidade ${concavity}. Vértice em (${numberPT(xv, 2)}; ${numberPT(yv, 2)}); ${roots}.`;
+  }
+}
+const deltas = [0.5, 0.2, 0.1, 0.01, 0.001];
+function limit() {
+  const d = deltas[Number($('delta').value)];
+  const plot = setupPlot($('limit-plot'), -1, 3, -1, 5);
+  // x=1 fica fora do domínio original: o traço é dividido naquele ponto.
+  plotLine(plot, x => x + 1, -1, 1 - 1e-6, '#0e8f7a', 4);
+  plotLine(plot, x => x + 1, 1 + 1e-6, 3, '#0e8f7a', 4);
+  if (plot) {
+    const {ctx, px, py, top, bottom} = plot;
+    ctx.save(); ctx.setLineDash([7, 7]); ctx.strokeStyle = '#b5a48a'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px(1), top); ctx.lineTo(px(1), bottom); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.arc(px(1), py(2), 8.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#f6fbfa'; ctx.fill(); ctx.strokeStyle = '#0e8f7a'; ctx.lineWidth = 3; ctx.stroke();
+    plotDot(plot, 1 - d, 2 - d, '#4889bb', 7);
+    plotDot(plot, 1 + d, 2 + d, '#d98e51', 7);
+  }
+  $('delta-value').textContent = numberPT(d, d < 0.01 ? 3 : d < 0.1 ? 2 : 1);
+  $('limit-left').textContent = numberPT(2 - d, d < 0.01 ? 3 : 2);
+  $('limit-right').textContent = numberPT(2 + d, d < 0.01 ? 3 : 2);
+}
+function distanceAt(kmh, reactionSeconds, deceleration) {
+  const velocity = kmh / 3.6;
+  return velocity * reactionSeconds + velocity * velocity / (2 * deceleration);
+}
+function braking() {
+  const v = Number($('speed').value), t = Number($('reaction').value), a = Number($('decel').value);
+  const ms = v / 3.6;
+  const reactionDistance = ms * t;
+  const brakingDistance = ms * ms / (2 * a);
+  const total = reactionDistance + brakingDistance;
+  $('speed-value').textContent = v + ' km/h';
+  $('reaction-value').textContent = numberPT(t, 1) + ' s';
+  $('decel-value').textContent = numberPT(a, 1) + ' m/s²';
+  $('reaction-distance').textContent = numberPT(reactionDistance, 1) + ' m';
+  $('braking-distance').textContent = numberPT(brakingDistance, 1) + ' m';
+  $('total-distance').textContent = numberPT(total, 1) + ' m';
+  const maxY = Math.max(100, Math.ceil(distanceAt(140, t, a) / 50) * 50);
+  const plot = setupPlot($('brake-plot'), 0, 140, 0, maxY);
+  plotLine(plot, x => distanceAt(x, t, a), 0, 140);
+  plotDot(plot, v, total, '#d98e51', 8);
+  if (plot) {
+    const {ctx, px, py, right, top} = plot;
+    ctx.save(); ctx.font = '700 15px system-ui'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#176958';
+    ctx.fillText(numberPT(total, 1) + ' m', Math.min(right - 8, px(v) + 90), Math.max(top + 13, py(total) - 18));
+    ctx.restore();
+  }
+}
+
+let searchState;
+function initializeSearch() {
+  const n = Number($('search-size').value);
+  const targetSlider = $('search-target');
+  targetSlider.max = String(n);
+  if (Number(targetSlider.value) > n) targetSlider.value = String(n);
+  const target = Number(targetSlider.value);
+  searchState = {n, target, left: 1, right: n, checked: [], last: null, found: false};
+  $('search-step').disabled = false;
+  renderSearch();
+}
+function renderSearch() {
+  const s = searchState, canvas = $('search-plot');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const start = 72, end = W - 48, span = end - start;
+  const map = index => start + (index - .5) / s.n * span;
+  const seg = span / s.n;
+  ctx.fillStyle = '#597780'; ctx.font = '700 18px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('LISTA ORDENADA', 52, 65);
+  ctx.fillStyle = '#718b92'; ctx.font = '14px system-ui';
+  ctx.fillText('Cada faixa representa uma posição da lista.', 52, 96);
+  ctx.fillStyle = '#dce9e7'; ctx.fillRect(start, 157, span, 78);
+  const left = s.found ? s.target : s.left, right = s.found ? s.target : s.right;
+  ctx.fillStyle = '#70c9b4';
+  ctx.fillRect(start + (left - 1) * seg, 157, Math.max(seg, (right - left + 1) * seg), 78);
+  ctx.strokeStyle = '#f5fcf9'; ctx.lineWidth = 1;
+  for (let i = 1; i < s.n; i++) {
+    if (s.n > 64 && i % 2 !== 0) continue;
+    const x = start + seg * i;
+    ctx.beginPath(); ctx.moveTo(x, 157); ctx.lineTo(x, 235); ctx.stroke();
+  }
+  if (s.last !== null) {
+    const x = map(s.last);
+    ctx.fillStyle = '#d78d50'; ctx.fillRect(Math.max(start, x - Math.max(seg / 2, 6)), 149, Math.max(seg, 12), 94);
+    ctx.beginPath(); ctx.arc(x, 135, 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#d78d50'; ctx.fill();
+    ctx.fillStyle = '#7f6445'; ctx.font = '700 14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('testado: ' + s.last, Math.min(W - 80, Math.max(85, x)), 116);
+  }
+  ctx.fillStyle = '#5e7d83'; ctx.font = '700 14px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('1', start, 268); ctx.textAlign = 'right'; ctx.fillText(String(s.n), end, 268);
+  ctx.font = '14px system-ui'; ctx.textAlign = 'left';
+  const history = s.checked.length ? s.checked.join(' → ') : 'ainda não iniciou';
+  ctx.fillText('Posições testadas: ' + history, 52, 341);
+  ctx.fillStyle = '#1b7b6e'; ctx.font = '700 15px system-ui';
+  ctx.fillText(s.found ? 'Valor encontrado.' : `Restam ${s.right - s.left + 1} posições possíveis.`, 52, 374);
+  $('search-target-value').textContent = String(s.target);
+  $('search-count').textContent = String(s.checked.length);
+  $('search-range').textContent = s.found ? String(s.target) : `${s.left}–${s.right}`;
+  if (s.found) {
+    $('search-message').textContent = `Valor ${s.target} encontrado em ${s.checked.length} comparação(ões).`;
+  } else if (!s.checked.length) {
+    $('search-message').textContent = 'Clique em “Próximo passo” para iniciar a busca.';
+  } else {
+    const direction = s.last < s.target ? 'à direita' : 'à esquerda';
+    $('search-message').textContent = `Comparou com ${s.last}: o valor procurado está ${direction}.`;
+  }
+}
+function advanceSearch() {
+  const s = searchState;
+  if (s.found || s.left > s.right) return;
+  const middle = Math.floor((s.left + s.right) / 2);
+  s.checked.push(middle); s.last = middle;
+  if (middle === s.target) {s.found = true; $('search-step').disabled = true;}
+  else if (s.target < middle) s.right = middle - 1;
+  else s.left = middle + 1;
+  renderSearch();
+}
+
+for (const id of ['qa', 'qb', 'qc']) $(id).addEventListener('input', quadratic);
+$('quad-reset').addEventListener('click', () => { $('qa').value = '1'; $('qb').value = '0'; $('qc').value = '0'; quadratic(); });
+$('delta').addEventListener('input', limit);
+for (const id of ['speed', 'reaction', 'decel']) $(id).addEventListener('input', braking);
+$('search-size').addEventListener('change', initializeSearch);
+$('search-target').addEventListener('input', initializeSearch);
+$('search-reset').addEventListener('click', initializeSearch);
+$('search-step').addEventListener('click', advanceSearch);
+quadratic(); limit(); braking(); initializeSearch();
+
+</script>
+</body>
+</html>
