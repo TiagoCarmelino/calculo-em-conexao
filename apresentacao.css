@@ -1,0 +1,58 @@
+﻿/* Abertura das duas obras. As ferramentas mantêm os estilos originais. */
+.page-nav { flex-wrap: wrap; }
+.page-nav a { min-height: 40px; display: inline-grid; place-items: center; text-align: center; }
+.hero-layout { min-height: 0; }
+.hero-copy { padding-block: 48px; }
+.hero h1 { max-width: 650px; margin: 14px 0 15px; font: 500 clamp(2.65rem,6vw,4.35rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
+.hero-description { max-width: 550px; }
+.hero-visual { height: clamp(275px,32vw,430px); }
+.hero-stats { display: flex; gap: clamp(10px,2vw,30px); margin: 26px 0 0; }
+.hero-stats > div { gap: 2px; padding-right: clamp(8px,2vw,30px); }
+.hero-stats dt { color: #fff; font: 500 clamp(1.8rem,4.4vw,2.8rem)/1 Georgia, serif; }
+.hero-stats dd { color: #d3e8ea; font-size: .79rem; margin: 0; }
+.acervo { padding-block: 43px; border-bottom: 1px solid var(--line); }
+.acervo h2 { margin: 0 0 20px; font: 500 clamp(1.65rem,4vw,2.45rem)/1.1 Georgia, serif; }
+.acervo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.obra { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px,3vw,28px); border: 1px solid #cbdcd8; border-radius: 13px; background: white; }
+.obra-integracao { border-top: 4px solid #138875; background: #f0f8f4; }
+.obra .small-overline { margin: 0 0 9px; color: #265d55; letter-spacing: .095em; }
+.obra h3 { margin: 0 0 8px; font: 500 clamp(1.35rem,2.7vw,2rem)/1.13 Georgia, serif; }
+.obra p { margin: 0 0 12px; }
+.obra-version { font-size: .86rem; font-weight: 700; color: #32574f; }
+.obra-indicadores { margin: 5px 0 17px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid #cbdcd8; }
+.obra-indicadores div { padding-block: 11px; }
+.obra-indicadores dt { font-weight: 780; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.obra-indicadores dd { margin: 0; color: #38545e; font-size: .77rem; overflow-wrap: anywhere; }
+.obra-creditos { font-size: .88rem; }
+.obra-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 17px; margin-top: auto; padding-top: 8px; }
+.obra-acoes a:not(.button), .creditos-links a { text-decoration: underline; text-underline-offset: .2em; color: #135f58; }
+.obra-acoes a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+.obra-acoes .button { min-height: 44px; padding: 9px 13px; gap: 10px; }
+.obra-acao-secundaria { border: 1px solid #a1bfb8; background: white; color: #165850; }
+.creditos { padding-block: 26px 38px; }
+.creditos h2 { font: 500 1.75rem Georgia, serif; margin: 0; }
+.creditos p { margin: 8px 0; }
+.creditos-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.creditos-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.site-footer p { color: #4b626d; }
+.site-footer .footer-right { max-width: 490px; }
+.syllabus-group li span { color: #246f62; }
+@media (max-width: 720px) {
+  .hero-copy { padding: 33px 0 12px; }
+  .hero-visual { height: 158px; margin-top: -32px; }
+  .hero-visual > svg { height: 240px; transform: translateY(-43px); }
+  .hero h1 { font-size: clamp(2.55rem,10vw,3.6rem); }
+  .acervo { padding-block: 29px; }
+  .obra-indicadores { gap: 7px; }
+}
+@media (max-width: 600px) {
+  .acervo-grid { grid-template-columns: minmax(0,1fr); }
+  .nav-wrap .page-nav { justify-content: flex-start; width: 100%; gap: 4px 12px; }
+  .page-nav a { min-height: 38px; }
+  .hero-description { font-size: .94rem; line-height: 1.55; }
+  .hero-stats dd { font-size: .72rem; }
+}
+/* Contraste dos rótulos e textos das ferramentas originais. */
+.brand-light, .chapter-pill, .topic-index span { color: #17685a; }
+.section-side-note > span, .chart-caption, .demo-note, .readouts small, .micro-note,
+#roteiro .section-heading p, .syllabus-note { color: #405962; }

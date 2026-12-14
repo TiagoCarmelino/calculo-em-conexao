@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laboratório interativo de Introdução ao Cálculo: funções, limites, busca binária e distância de parada. Recurso complementar à apostila interdisciplinar de Ciência da Computação e Engenharia Mecânica.">
+  <meta name="description" content="Dois trabalhos semestrais de Tiago Gabriel Carmelino e 12 ferramentas interativas de funções, limites, derivadas, integrais e sólidos de revolução.">
+  <meta name="author" content="Tiago Gabriel Carmelino">
+  <meta property="og:title" content="Cálculo em Conexão | Dois trabalhos semestrais">
+  <meta property="og:description" content="Dois trabalhos semestrais de Tiago Gabriel Carmelino e 12 ferramentas interativas de funções, limites, derivadas, integrais e sólidos de revolução.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://tiagocarmelino.github.io/calculo-em-conexao/">
+  <link rel="canonical" href="https://tiagocarmelino.github.io/calculo-em-conexao/">
   <meta name="theme-color" content="#112c3c">
   <meta name="color-scheme" content="light">
-  <title>Cálculo em Conexão — Laboratório Interdisciplinar</title>
+  <title>Cálculo em Conexão | Dois trabalhos semestrais</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMTJjM2MiLz48dGV4dCB4PSIzMiIgeT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzlmZTJjZiI+4oiRPC90ZXh0Pjwvc3ZnPgo=">
   <style>
 :root {
@@ -151,6 +158,7 @@ select { display: block; width: 100%; background: white; border: 1px solid #d5e4
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
 
 </style>
+  <link rel="stylesheet" href="apresentacao.css">
   
 </head>
 <body>
@@ -158,32 +166,27 @@ select { display: block; width: 100%; background: white; border: 1px solid #d5e4
   <header class="site-header">
     <div class="nav-wrap container">
       <a class="brand" href="#inicio" aria-label="Cálculo em Conexão, início"><span class="brand-icon" aria-hidden="true">∑</span><span>Cálculo <span class="brand-light">em Conexão</span></span></a>
-      <nav aria-label="Navegação principal">
-        <a href="#laboratorio">Laboratório</a>
-        <a href="#roteiro">Conteúdos</a>
-        <a href="#apostila" class="nav-action">Sobre a apostila <span aria-hidden="true">↗</span></a>
+      <nav class="page-nav" aria-label="Navegação principal">
+        <a href="#introducao">Introdução ao Cálculo</a>
+        <a href="#trabalho-semestral">Integração com uma Variável</a>
+        <a href="#apostila" class="nav-action">Créditos do projeto</a>
       </nav>
     </div>
   </header>
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section id="inicio" class="hero">
       <div class="container hero-layout">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> PROJETO ACADÊMICO · RECURSO COMPLEMENTAR</div>
-          <h1>Entenda o cálculo.<br><em>Veja acontecer.</em></h1>
-          <p class="hero-description">A matemática ganha forma quando você experimenta. Ajuste parâmetros, observe gráficos e descubra como funções e limites se conectam à Computação e à Engenharia Mecânica.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#laboratorio">Explorar laboratório <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" href="#roteiro">Ver capítulos <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-stats" aria-label="Sobre a apostila">
-            <div><strong>20</strong><span>capítulos</span></div>
-            <div><strong>170</strong><span>exercícios resolvidos</span></div>
-            <div><strong>02</strong><span>áreas conectadas</span></div>
-          </div>
+          <p class="eyebrow">Laboratório interdisciplinar</p>
+          <h1>Cálculo em Conexão</h1>
+          <p class="hero-description">Dois trabalhos semestrais e seus experimentos, dos primeiros limites às integrais e aos sólidos de revolução. Explore aplicações em Ciência da Computação e Engenharia Mecânica.</p>
+          <dl class="hero-stats" aria-label="Totais dos dois trabalhos">
+            <div><dt>423</dt><dd>páginas</dd></div>
+            <div><dt>479</dt><dd>exercícios resolvidos</dd></div>
+            <div><dt>12</dt><dd>ferramentas interativas</dd></div>
+          </dl>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <div class="graph-label label-top">MATEMÁTICA APLICADA <span>↗</span></div>
           <svg viewBox="0 0 570 490" xmlns="http://www.w3.org/2000/svg" role="presentation">
             <defs>
               <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#62e0cb"/><stop offset="1" stop-color="#b6e9a8"/></linearGradient>
@@ -202,19 +205,46 @@ select { display: block; width: 100%; background: white; border: 1px solid #d5e4
             <g fill="#7fa8b5" font-family="system-ui" font-size="15"><text x="502" y="384">x</text><text x="65" y="59">y</text><text x="65" y="382">0</text></g>
           </svg>
           <div class="equation-tag">lim <span class="equation-small">x→a</span> f(x) = L</div>
-          <div class="graph-label label-bottom"><span class="pulse"></span> VISUALIZE · EXPERIMENTE · APRENDA</div>
         </div>
       </div>
     </section>
-    <section class="context-section">
-      <div class="container context-grid">
-        <div class="context-intro"><span class="small-overline">UMA MATEMÁTICA, DUAS PERSPECTIVAS</span><h2>Conceitos que atravessam áreas.</h2></div>
-        <div class="field-item"><span class="field-icon" aria-hidden="true">⌘</span><div><h3>Ciência da Computação</h3><p>Algoritmos, representações numéricas, funções e análise de comportamento.</p></div></div>
-        <div class="field-item"><span class="field-icon" aria-hidden="true">⚙</span><div><h3>Engenharia Mecânica</h3><p>Movimento, torque, forças, aproximações e modelos de sistemas físicos.</p></div></div>
+    <section class="acervo container" id="trabalhos" aria-labelledby="acervo-titulo">
+      <h2 id="acervo-titulo">Trabalhos semestrais de Cálculo</h2>
+      <div class="acervo-grid">
+        <article class="obra" id="introducao" aria-labelledby="introducao-titulo">
+          <p class="small-overline">Primeiro trabalho</p>
+          <h3 id="introducao-titulo">Introdução ao Cálculo</h3>
+          <p>Funções, limites e continuidade, com exemplos de busca binária e distância de parada.</p>
+          <dl class="obra-indicadores" aria-label="Indicadores da Introdução ao Cálculo">
+            <div><dt>195</dt><dd>páginas</dd></div>
+            <div><dt>170</dt><dd>exercícios resolvidos</dd></div>
+            <div><dt>4</dt><dd>ferramentas interativas</dd></div>
+          </dl>
+          <p class="obra-creditos"><strong>Docente da disciplina</strong><br>Prof.ª Rosane Maria Lima Araújo</p>
+          <div class="obra-acoes">
+            <a class="button obra-acao-secundaria" href="#laboratorio">Explorar 4 ferramentas <span aria-hidden="true">↓</span></a>
+            <a href="#roteiro">Ver roteiro de estudos</a>
+          </div>
+        </article>
+        <article class="obra obra-integracao" id="trabalho-semestral" aria-labelledby="integracao-titulo">
+          <p class="small-overline">Segundo trabalho</p>
+          <h3 id="integracao-titulo">Cálculo: Integração com uma Variável</h3>
+          <p class="obra-version">Versão revisada · 14 dez. 2026</p>
+          <p>Derivadas, aproximações, técnicas de integração e geometria de revolução.</p>
+          <dl class="obra-indicadores" aria-label="Indicadores de Integração com uma Variável">
+            <div><dt>228</dt><dd>páginas</dd></div>
+            <div><dt>309</dt><dd>exercícios resolvidos</dd></div>
+            <div><dt>8</dt><dd>ferramentas interativas</dd></div>
+          </dl>
+          <p class="obra-creditos"><strong>Orientadoras do trabalho</strong><br>Prof.ª Rosane Maria Lima Araújo e Prof.ª Fátima Regina Lima Ribeiro</p>
+          <div class="obra-acoes">
+            <a class="button button-primary" href="laboratorio/">Abrir laboratório de integração <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </section>
     <section id="laboratorio" class="laboratory section-space container">
-      <div class="section-heading"><div><span class="small-overline">01 / LABORATÓRIO INTERATIVO</span><h2>Aprenda mexendo nos valores.</h2><p>Quatro experimentos que complementam os conteúdos da apostila. Todos os parâmetros podem ser alterados.</p></div><div class="section-side-note">MODELOS DIDÁTICOS<br><span>Não substituem análises profissionais.</span></div></div>
+      <div class="section-heading"><div><h2>Laboratório de Introdução ao Cálculo</h2><p>Ajuste os parâmetros dos quatro experimentos do primeiro trabalho.</p></div><div class="section-side-note">MODELOS DIDÁTICOS<br><span>Não substituem análises profissionais.</span></div></div>
       <div class="demo-stack">
         <article class="demo" id="funcao-quadratica"><div class="demo-heading"><div class="topic-index">01 <span>/ FUNÇÕES</span></div><div><h3>Explore uma parábola</h3><p>Altere os coeficientes e observe a forma e a posição do gráfico.</p></div><div class="chapter-pill">CAP. 06</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="quadratic-plot" role="img" aria-label="Gráfico da função quadrática ajustado pelos controles" width="720" height="412">Gráfico de função quadrática com coeficientes ajustáveis.</canvas></div><div class="chart-caption"><span class="legend-swatch mint"></span> Função f(x) <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Vértice, quando visível</div></div><div class="control-panel"><div class="formula-box" id="quadratic-equation">f(x) = 1,0x² + 0,0x + 0,0</div><div class="control-item"><label for="qa">Coeficiente <em>a</em><output id="qa-value" for="qa">1,0</output></label><input id="qa" type="range" min="-3" max="3" step="0.5" value="1"></div><div class="control-item"><label for="qb">Coeficiente <em>b</em><output id="qb-value" for="qb">0,0</output></label><input id="qb" type="range" min="-5" max="5" step="0.5" value="0"></div><div class="control-item"><label for="qc">Coeficiente <em>c</em><output id="qc-value" for="qc">0,0</output></label><input id="qc" type="range" min="-8" max="8" step="0.5" value="0"></div><div class="feedback" id="quad-note" aria-live="polite">Concavidade para cima.</div><button id="quad-reset" class="text-button" type="button">↺ Restaurar coeficientes</button></div></div><div class="demo-note"><strong>Conceito:</strong> se a ≠ 0, o gráfico é uma parábola. Quando a = 0, a expressão passa a representar uma função afim ou constante.</div></article>
         <article class="demo" id="aproximacao-limites"><div class="demo-heading"><div class="topic-index">02 <span>/ LIMITES</span></div><div><h3>Um limite, dois lados</h3><p>A função pode ter um “buraco” e ainda assim apresentar limite.</p></div><div class="chapter-pill">CAP. 12 E 15</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="limit-plot" role="img" aria-label="Gráfico de limite removível, com aproximações pelos dois lados" width="720" height="412">Gráfico do limite de (x² − 1)/(x − 1).</canvas></div><div class="chart-caption"><span class="legend-swatch blue"></span> Esquerda <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Direita <span class="legend-divider"></span> <span class="ring-key"></span> Ponto ausente</div></div><div class="control-panel"><div class="formula-box small-formula">f(x) = (x² − 1)/(x − 1), x ≠ 1</div><div class="control-item"><label for="delta">Distância até x = 1 <output id="delta-value" for="delta">0,5</output></label><input id="delta" type="range" min="0" max="4" step="1" value="0" aria-describedby="limit-note"></div><div class="readouts"><div><small>Pela esquerda</small><strong id="limit-left">1,50</strong></div><div><small>Pela direita</small><strong id="limit-right">2,50</strong></div></div><div class="feedback" id="limit-note">Os dois lados se aproximam de <strong>2</strong>, embora f(1) não esteja definida.</div><p class="micro-note">A simplificação para x + 1 é válida apenas para x ≠ 1.</p></div></div></article>
@@ -222,10 +252,30 @@ select { display: block; width: 100%; background: white; border: 1px solid #d5e4
         <article class="demo" id="distancia-parada"><div class="demo-heading"><div class="topic-index">04 <span>/ MECÂNICA</span></div><div><h3>Quanto espaço para parar?</h3><p>Simule como velocidade, reação e desaceleração afetam a distância total.</p></div><div class="chapter-pill">CAP. 06 E 10</div></div><div class="demo-body"><div class="chart-column"><div class="chart-panel"><canvas id="brake-plot" role="img" aria-label="Gráfico da distância de parada em função da velocidade" width="720" height="412">Gráfico da distância de parada, em metros, conforme a velocidade.</canvas></div><div class="chart-caption"><span class="legend-swatch mint"></span> Distância total de parada <span class="legend-divider"></span> <span class="legend-swatch amber"></span> Cenário selecionado</div></div><div class="control-panel"><div class="formula-box small-formula">d = v · t + v²/(2a)</div><div class="control-item"><label for="speed">Velocidade <output id="speed-value" for="speed">60 km/h</output></label><input id="speed" type="range" min="20" max="130" step="5" value="60"></div><div class="control-item"><label for="reaction">Tempo de reação <output id="reaction-value" for="reaction">1,0 s</output></label><input id="reaction" type="range" min="0.5" max="2" step="0.1" value="1"></div><div class="control-item"><label for="decel">Desaceleração <output id="decel-value" for="decel">6,0 m/s²</output></label><input id="decel" type="range" min="3" max="9" step="0.5" value="6"></div><div class="readouts"><div><small>Reação</small><strong id="reaction-distance">16,7 m</strong></div><div><small>Frenagem</small><strong id="braking-distance">23,1 m</strong></div></div><div class="feedback">Distância total estimada: <strong id="total-distance">39,8 m</strong>.</div></div></div><div class="demo-note"><strong>Modelo idealizado:</strong> velocidade inicial constante durante a reação e desaceleração uniforme em via plana. Não considera variações de aderência, inclinação, pneus, clima ou sistemas de assistência. Não utilizar para decisões reais de segurança.</div></article>
       </div>
     </section>
-    <section id="roteiro" class="syllabus-section section-space"><div class="container"><div class="section-heading"><div><span class="small-overline">02 / ROTEIRO DE ESTUDOS</span><h2>Da teoria dos conjuntos aos limites.</h2><p>Uma visão geral dos 20 capítulos que compõem a apostila.</p></div></div><div class="syllabus-grid"><div class="syllabus-group"><div class="syllabus-label"><span>01</span> Fundamentos e conjuntos</div><ol><li><span>01</span> Introdução</li><li><span>02</span> Teoria dos Conjuntos</li><li><span>03</span> Conjuntos Numéricos e Intervalos Reais</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>02</span> Funções e polinômios</div><ol><li><span>04</span> Fundamentos das Funções</li><li><span>05</span> Equações Lineares e Função Afim</li><li><span>06</span> Equações e Função Quadráticas</li><li><span>07</span> Função Exponencial</li><li><span>08</span> Função Logarítmica</li><li><span>09</span> Polinômios e Funções Polinomiais</li><li><span>10</span> Aplicações do Cálculo de Funções</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>03</span> Trigonometria e limites</div><ol><li><span>11</span> Funções Trigonométricas</li><li><span>12</span> Noção Intuitiva e Limites Laterais</li><li><span>13</span> Propriedades Operatórias dos Limites</li><li><span>14</span> Continuidade</li><li><span>15</span> Limites Indeterminados</li><li><span>16</span> Limites Infinitos em Ponto Finito</li><li><span>17</span> Limites no Infinito</li><li><span>18</span> Limites Notáveis</li><li><span>19</span> Aplicações do Cálculo de Limites</li><li><span>20</span> Considerações Finais</li></ol></div></div><p class="syllabus-note">O capítulo de limites notáveis inclui material de aprofundamento complementar, identificado na própria apostila.</p></div></section>
-    <section id="apostila" class="download-section container"><div class="download-copy"><span class="small-overline">03 / SOBRE O TRABALHO</span><h2>Continue aprendendo<br>na apostila.</h2><p>Teoria, história, curiosidades, exemplos do cotidiano, exercícios explicados e aplicações nas duas áreas. A apostila é um documento acadêmico separado e não está disponível para download neste site.</p><a class="button button-primary" href="#laboratorio">Explorar os experimentos <span aria-hidden="true">↗</span></a><span class="download-foot">195 páginas · Edição interdisciplinar · Bibliografia revisada</span></div><div class="book-cover" aria-hidden="true"><span class="cover-kicker">APOSTILA ACADÊMICA</span><span class="cover-title">INTRODUÇÃO<br>AO CÁLCULO</span><div class="cover-curve"><svg viewBox="0 0 170 90"><path d="M5 80 Q70 78 86 22 T166 11" fill="none" stroke="#97ebcd" stroke-width="3"/><path d="M0 74H170 M15 5V87" fill="none" stroke="#8ae0cd" stroke-opacity=".22"/></svg></div><span class="cover-bottom">CIÊNCIA DA COMPUTAÇÃO<br>+ ENGENHARIA MECÂNICA</span></div></section>
+    <section id="roteiro" class="syllabus-section section-space"><div class="container"><div class="section-heading"><div><h2>Roteiro de Introdução ao Cálculo</h2><p>Os 20 capítulos do primeiro trabalho semestral.</p></div></div><div class="syllabus-grid"><div class="syllabus-group"><div class="syllabus-label"><span>01</span> Fundamentos e conjuntos</div><ol><li><span>01</span> Introdução</li><li><span>02</span> Teoria dos Conjuntos</li><li><span>03</span> Conjuntos Numéricos e Intervalos Reais</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>02</span> Funções e polinômios</div><ol><li><span>04</span> Fundamentos das Funções</li><li><span>05</span> Equações Lineares e Função Afim</li><li><span>06</span> Equações e Função Quadráticas</li><li><span>07</span> Função Exponencial</li><li><span>08</span> Função Logarítmica</li><li><span>09</span> Polinômios e Funções Polinomiais</li><li><span>10</span> Aplicações do Cálculo de Funções</li></ol></div><div class="syllabus-group"><div class="syllabus-label"><span>03</span> Trigonometria e limites</div><ol><li><span>11</span> Funções Trigonométricas</li><li><span>12</span> Noção Intuitiva e Limites Laterais</li><li><span>13</span> Propriedades Operatórias dos Limites</li><li><span>14</span> Continuidade</li><li><span>15</span> Limites Indeterminados</li><li><span>16</span> Limites Infinitos em Ponto Finito</li><li><span>17</span> Limites no Infinito</li><li><span>18</span> Limites Notáveis</li><li><span>19</span> Aplicações do Cálculo de Limites</li><li><span>20</span> Considerações Finais</li></ol></div></div><p class="syllabus-note">O capítulo de limites notáveis inclui material de aprofundamento complementar, identificado na própria apostila.</p></div></section>
+    <section class="creditos container" id="apostila" aria-labelledby="creditos-titulo">
+      <h2 id="creditos-titulo">Créditos e contexto acadêmico</h2>
+      <p>Tiago Gabriel Carmelino é o autor dos dois trabalhos, desenvolvidos nas disciplinas de Cálculo do UNISAGRADO, em Bauru, em 2026.</p>
+      <p>O laboratório é um projeto acadêmico independente do estudante. Os créditos docentes correspondem às respectivas obras. Os volumes acadêmicos são consultados separadamente.</p>
+      <div class="creditos-links">
+        <a href="#introducao">Créditos da Introdução ao Cálculo</a>
+        <a href="#trabalho-semestral">Créditos de Integração com uma Variável</a>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div><div class="footer-brand">Cálculo <span>em Conexão</span></div><p>Recurso digital complementar à apostila de Introdução ao Cálculo · 2026.</p></div><div class="footer-right"><p><strong>Tiago Gabriel Carmelino</strong><br>Ciência da Computação · Trabalho acadêmico</p><p>Projeto de estudante, sem caráter oficial ou vínculo institucional de publicação com a UNISAGRADO.</p></div></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Cálculo <span>em Conexão</span></div>
+        <p>Tiago Gabriel Carmelino · Autor dos dois trabalhos</p>
+        <p>Projeto acadêmico independente · UNISAGRADO, Bauru · 2026</p>
+      </div>
+      <div class="footer-right">
+        <p><strong>Introdução ao Cálculo</strong><br>Docente da disciplina · Prof.ª Rosane Maria Lima Araújo</p>
+        <p><strong>Cálculo: Integração com uma Variável</strong><br>Orientadoras · Prof.ª Rosane Maria Lima Araújo e Prof.ª Fátima Regina Lima Ribeiro</p>
+      </div>
+    </div>
+  </footer>
 <script>
 'use strict';
 
