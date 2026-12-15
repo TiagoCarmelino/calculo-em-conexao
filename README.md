@@ -5,7 +5,7 @@ Laboratório digital dos dois Trabalhos Semestrais de Cálculo de **Tiago Gabrie
 | Trabalho | Edição | Páginas | Exercícios resolvidos | Ferramentas |
 |---|---|---:|---:|---:|
 | Introdução ao Cálculo | 2026 | 195 | 170 | 4 |
-| Cálculo: Integração com uma Variável | Versão revisada · 14 dez. 2026 | 228 | 309 | 8 |
+| Cálculo: Integração com uma Variável | Versão definitiva · 15 de dezembro de 2026 | 228 | 309 | 8 |
 | **Total** | | **423** | **479** | **12** |
 
 A **Prof.ª Rosane Maria Lima Araújo** é a docente da disciplina no primeiro trabalho. A **Prof.ª Rosane Maria Lima Araújo** e a **Prof.ª Fátima Regina Lima Ribeiro** são as orientadoras do segundo trabalho.
@@ -27,7 +27,7 @@ Abra [a prévia do projeto](http://127.0.0.1:8735/calculo-em-conexao/). O servid
 
 ### Cálculo: Integração com uma Variável
 
-| Módulo | Capítulos do volume revisado | Entrada |
+| Módulo | Capítulos do volume definitivo | Entrada |
 |---|---|---|
 | D1 · Secante e tangente | C01–C02 | [D1](laboratorio/#d1) |
 | D2 · Composição e sensibilidade | C02–C05 | [D2](laboratorio/#d2) |
@@ -59,6 +59,6 @@ Para repetir a validação no navegador, inicie a prévia e rode `node testes/na
 
 O [relatório de preparação](RELATORIO-DE-PUBLICACAO.md) registra as verificações desta etapa. O [relatório de testes dos módulos](RELATORIO-DE-TESTES.md) descreve as referências matemáticas e os casos de domínio testados.
 
-## Cópia de preparação
+## Publicação
 
-A candidata está na branch local `preparacao/publicacao`. A tag local `restauracao/site-publico-230dff9` identifica o conteúdo público anterior. A estrutura usa endereços relativos em tempo de execução e está preparada para a raiz como fonte do GitHub Pages. O endereço canônico indica o destino da publicação futura. [Documentação sobre os endereços de sites de projeto](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+O GitHub Pages publica o site a partir da raiz da branch `main`. Esta atualização registra a edição definitiva do segundo trabalho. Os oito links da tabela são os destinos dos QR Codes dos módulos. O QR Code geral abre a página inicial. A tag local `restauracao/site-publico-230dff9` identifica a publicação anterior à ampliação do laboratório. [Documentação sobre os endereços de sites de projeto](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)

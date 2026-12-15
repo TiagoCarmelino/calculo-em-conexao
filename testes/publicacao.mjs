@@ -75,7 +75,7 @@ async function testHome(page,device){
   assert.match(await page.locator('#introducao .obra-creditos').innerText(),/Docente da disciplina.*Rosane Maria Lima Araújo/s);
   assert.doesNotMatch(await page.locator('#introducao .obra-creditos').innerText(),/Fátima|Orientadora/);
   assert.match(await page.locator('#trabalho-semestral .obra-creditos').innerText(),/Rosane Maria Lima Araújo e Prof.ª Fátima Regina Lima Ribeiro/);
-  assert.match(await page.locator('#trabalho-semestral .obra-version').innerText(),/Versão revisada/);
+  assert.equal(await page.locator('#trabalho-semestral .obra-version').innerText(),'Versão definitiva · 15 de dezembro de 2026');
   for(const id of await page.locator('a[href^="#"]').evaluateAll(anchors=>anchors.map(a=>a.hash.slice(1)))){
     assert.ok(await page.locator('[id="'+id+'"]').count(), 'Âncora ausente: '+id);
   }
