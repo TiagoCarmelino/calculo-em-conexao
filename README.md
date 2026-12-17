@@ -5,8 +5,8 @@ Laboratório digital dos dois Trabalhos Semestrais de Cálculo de **Tiago Gabrie
 | Trabalho | Edição | Páginas | Exercícios resolvidos | Ferramentas |
 |---|---|---:|---:|---:|
 | Introdução ao Cálculo | 2026 | 195 | 170 | 4 |
-| Cálculo: Integração com uma Variável | Versão definitiva · 15 de dezembro de 2026 | 228 | 309 | 8 |
-| **Total** | | **423** | **479** | **12** |
+| Cálculo: Integração com uma Variável | Versão definitiva · 16 de dezembro de 2026 | 232 | 309 | 8 |
+| **Total** | | **427** | **479** | **12** |
 
 A **Prof.ª Rosane Maria Lima Araújo** é a docente da disciplina no primeiro trabalho. A **Prof.ª Rosane Maria Lima Araújo** e a **Prof.ª Fátima Regina Lima Ribeiro** são as orientadoras do segundo trabalho.
 

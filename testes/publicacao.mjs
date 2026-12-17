@@ -68,14 +68,14 @@ async function noOverflow(page){
 async function testHome(page,device){
   await page.goto(base.href,{waitUntil:'load'});
   await page.getByRole('heading',{name:'Cálculo em Conexão',exact:true}).waitFor();
-  assert.deepEqual(await page.locator('.hero-stats dt').allTextContents(),['423','479','12']);
+  assert.deepEqual(await page.locator('.hero-stats dt').allTextContents(),['427','479','12']);
   assert.deepEqual(await page.locator('#introducao dd').allTextContents(),['páginas','exercícios resolvidos','ferramentas interativas']);
   assert.deepEqual(await page.locator('#introducao dt').allTextContents(),['195','170','4']);
-  assert.deepEqual(await page.locator('#trabalho-semestral dt').allTextContents(),['228','309','8']);
+  assert.deepEqual(await page.locator('#trabalho-semestral dt').allTextContents(),['232','309','8']);
   assert.match(await page.locator('#introducao .obra-creditos').innerText(),/Docente da disciplina.*Rosane Maria Lima Araújo/s);
   assert.doesNotMatch(await page.locator('#introducao .obra-creditos').innerText(),/Fátima|Orientadora/);
   assert.match(await page.locator('#trabalho-semestral .obra-creditos').innerText(),/Rosane Maria Lima Araújo e Prof.ª Fátima Regina Lima Ribeiro/);
-  assert.equal(await page.locator('#trabalho-semestral .obra-version').innerText(),'Versão definitiva · 15 de dezembro de 2026');
+  assert.equal(await page.locator('#trabalho-semestral .obra-version').innerText(),'Versão definitiva · 16 de dezembro de 2026');
   for(const id of await page.locator('a[href^="#"]').evaluateAll(anchors=>anchors.map(a=>a.hash.slice(1)))){
     assert.ok(await page.locator('[id="'+id+'"]').count(), 'Âncora ausente: '+id);
   }
